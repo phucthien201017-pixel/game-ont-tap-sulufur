@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="vi" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ôn Tập Hóa Học: Sulfur</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Be Vietnam Pro', sans-serif; }
+    .glow-card { box-shadow: 0 0 30px rgba(251, 191, 36, 0.15), 0 4px 20px rgba(0,0,0,0.3); }
+    .option-btn { transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
+    .option-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
+    .option-correct { background: linear-gradient(135deg, #065f46, #047857) !important; border-color: #10b981 !important; }
+    .option-wrong { background: linear-gradient(135deg, #7f1d1d, #991b1b) !important; border-color: #ef4444 !important; }
+    .fade-in { animation: fadeIn 0.4s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulse-glow { 0%, 100% { box-shadow: 0 0 20px rgba(251, 191, 36, 0.2); } 50% { box-shadow: 0 0 40px rgba(251, 191, 36, 0.4); } }
+    .pulse-glow { animation: pulse-glow 2s infinite; }
+    .progress-bar { transition: width 0.5s ease; }
+    @keyframes confetti { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(-100px) rotate(720deg); opacity: 0; } }
+    .rank-gold { background: linear-gradient(135deg, #fbbf24, #f59e0b); }
+    .rank-silver { background: linear-gradient(135deg, #94a3b8, #64748b); }
+    .rank-bronze { background: linear-gradient(135deg, #d97706, #b45309); }
+    .scrollbar-thin::-webkit-scrollbar { width: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); border-radius: 3px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(251,191,36,0.3); border-radius: 3px; }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full">
+  <div id="app" class="h-full w-full overflow-auto" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);"><!-- SCREEN: Registration -->
+   <div id="screen-register" class="min-h-full flex items-center justify-center p-4">
+    <div class="w-full max-w-md fade-in"><!-- Sulfur atom decoration -->
+     <div class="text-center mb-6">
+      <div class="inline-flex items-center justify-center w-24 h-24 rounded-full pulse-glow" style="background: linear-gradient(135deg, #fbbf24, #f59e0b);"><span class="text-4xl font-extrabold text-gray-900">S</span>
+      </div>
+     </div>
+     <div class="glow-card rounded-2xl p-8" style="background: linear-gradient(145deg, #1e293b, #263548); border: 1px solid rgba(251,191,36,0.2);">
+      <h1 id="main-title" class="text-2xl font-extrabold text-center mb-2" style="color: #fbbf24;">Ôn Tập Hóa Học: Sulfur</h1>
+      <p id="welcome-msg" class="text-center mb-8" style="color: #94a3b8;">Chào mừng bạn đến với bài ôn tập!</p>
+      <div class="space-y-4">
+       <div><label for="input-name" class="block text-sm font-medium mb-1.5" style="color: #cbd5e1;">Họ và tên</label> <input id="input-name" type="text" placeholder="Nhập họ tên của bạn..." class="w-full px-4 py-3 rounded-xl text-sm focus:outline-none focus:ring-2" style="background: #0f172a; border: 1px solid rgba(251,191,36,0.2); color: #f1f5f9; --tw-ring-color: #fbbf24;">
+       </div>
+       <div><label for="input-class" class="block text-sm font-medium mb-1.5" style="color: #cbd5e1;">Lớp</label> <input id="input-class" type="text" placeholder="VD: 10A1" class="w-full px-4 py-3 rounded-xl text-sm focus:outline-none focus:ring-2" style="background: #0f172a; border: 1px solid rgba(251,191,36,0.2); color: #f1f5f9; --tw-ring-color: #fbbf24;">
+       </div>
+       <div id="reg-error" class="text-sm text-center hidden" style="color: #f87171;"></div><button id="btn-start" onclick="startQuiz()" class="w-full py-3.5 rounded-xl font-bold text-gray-900 text-base option-btn" style="background: linear-gradient(135deg, #fbbf24, #f59e0b);"> <span class="flex items-center justify-center gap-2"> <i data-lucide="play" style="width:20px;height:20px;"></i> Bắt Đầu Làm Bài </span> </button>
+      </div><button onclick="showLeaderboard()" class="w-full mt-4 py-3 rounded-xl font-medium text-sm option-btn" style="background: transparent; border: 1px solid rgba(251,191,36,0.3); color: #fbbf24;"> <span class="flex items-center justify-center gap-2"> <i data-lucide="trophy" style="width:18px;height:18px;"></i> Xem Bảng Xếp Hạng </span> </button>
+     </div>
+    </div>
+   </div><!-- SCREEN: Quiz -->
+   <div id="screen-quiz" class="min-h-full flex items-center justify-center p-4 hidden">
+    <div class="w-full max-w-lg fade-in"><!-- Header -->
+     <div class="flex items-center justify-between mb-4">
+      <div class="flex items-center gap-2">
+       <div class="w-8 h-8 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, #fbbf24, #f59e0b);"><span class="text-sm font-bold text-gray-900">S</span>
+       </div><span id="quiz-player-name" class="text-sm font-medium" style="color: #94a3b8;"></span>
+      </div>
+      <div class="flex items-center gap-3"><span id="quiz-score-display" class="text-sm font-bold" style="color: #fbbf24;">0 điểm</span> <span id="quiz-timer" class="px-3 py-1 rounded-lg text-sm font-bold" style="background: rgba(251,191,36,0.15); color: #fbbf24;">30s</span>
+      </div>
+     </div><!-- Progress -->
+     <div class="w-full h-2 rounded-full mb-6" style="background: rgba(251,191,36,0.1);">
+      <div id="progress-bar" class="h-full rounded-full progress-bar" style="width: 0%; background: linear-gradient(90deg, #fbbf24, #f59e0b);"></div>
+     </div><!-- Question Card -->
+     <div class="glow-card rounded-2xl p-6" style="background: linear-gradient(145deg, #1e293b, #263548); border: 1px solid rgba(251,191,36,0.2);">
+      <div class="flex items-center gap-2 mb-4"><span id="q-number" class="px-3 py-1 rounded-lg text-xs font-bold" style="background: rgba(251,191,36,0.15); color: #fbbf24;">Câu 1/15</span> <span id="q-difficulty" class="px-3 py-1 rounded-lg text-xs font-bold"></span>
+      </div>
+      <h2 id="q-text" class="text-lg font-bold mb-6" style="color: #f1f5f9;"></h2>
+      <div id="q-options" class="space-y-3"></div>
+      <div id="q-explanation" class="mt-4 p-4 rounded-xl text-sm hidden" style="background: rgba(251,191,36,0.08); border: 1px solid rgba(251,191,36,0.15); color: #cbd5e1;"></div>
+     </div><button id="btn-next" onclick="nextQuestion()" class="w-full mt-4 py-3.5 rounded-xl font-bold text-gray-900 text-base option-btn hidden" style="background: linear-gradient(135deg, #fbbf24, #f59e0b);"> Câu Tiếp Theo → </button>
+    </div>
+   </div><!-- SCREEN: Result -->
+   <div id="screen-result" class="min-h-full flex items-center justify-center p-4 hidden">
+    <div class="w-full max-w-md fade-in text-center">
+     <div id="result-icon" class="inline-flex items-center justify-center w-28 h-28 rounded-full mb-6 pulse-glow" style="background: linear-gradient(135deg, #fbbf24, #f59e0b);"><span class="text-5xl">🏆</span>
+     </div>
+     <h2 class="text-2xl font-extrabold mb-2" style="color: #fbbf24;">Kết Quả</h2>
+     <p id="result-name" class="text-sm mb-6" style="color: #94a3b8;"></p>
+     <div class="glow-card rounded-2xl p-6 mb-6" style="background: linear-gradient(145deg, #1e293b, #263548); border: 1px solid rgba(251,191,36,0.2);">
+      <div class="text-6xl font-extrabold mb-2" style="color: #fbbf24;" id="result-score">
+       0
+      </div>
+      <p class="text-sm mb-4" style="color: #94a3b8;" id="result-detail"></p>
+      <div class="grid grid-cols-3 gap-3">
+       <div class="p-3 rounded-xl" style="background: rgba(16,185,129,0.1);">
+        <div class="text-xl font-bold" style="color: #10b981;" id="result-correct">
+         0
+        </div>
+        <div class="text-xs" style="color: #94a3b8;">
+         Đúng
+        </div>
+       </div>
+       <div class="p-3 rounded-xl" style="background: rgba(239,68,68,0.1);">
+        <div class="text-xl font-bold" style="color: #ef4444;" id="result-wrong">
+         0
+        </div>
+        <div class="text-xs" style="color: #94a3b8;">
+         Sai
+        </div>
+       </div>
+       <div class="p-3 rounded-xl" style="background: rgba(251,191,36,0.1);">
+        <div class="text-xl font-bold" style="color: #fbbf24;" id="result-percent">
+         0%
+        </div>
+        <div class="text-xs" style="color: #94a3b8;">
+         Tỷ lệ
+        </div>
+       </div>
+      </div>
+      <div id="result-rank-badge" class="mt-4 inline-block px-4 py-2 rounded-full text-sm font-bold text-white"></div>
+     </div>
+     <div class="flex gap-3"><button onclick="retryQuiz()" class="flex-1 py-3 rounded-xl font-bold text-gray-900 option-btn" style="background: linear-gradient(135deg, #fbbf24, #f59e0b);"> <span class="flex items-center justify-center gap-2"> <i data-lucide="rotate-ccw" style="width:18px;height:18px;"></i> Làm Lại </span> </button> <button onclick="showLeaderboard()" class="flex-1 py-3 rounded-xl font-bold option-btn" style="background: transparent; border: 1px solid rgba(251,191,36,0.3); color: #fbbf24;"> <span class="flex items-center justify-center gap-2"> <i data-lucide="trophy" style="width:18px;height:18px;"></i> Xếp Hạng </span> </button>
+     </div>
+    </div>
+   </div><!-- SCREEN: Leaderboard -->
+   <div id="screen-leaderboard" class="min-h-full flex items-center justify-center p-4 hidden">
+    <div class="w-full max-w-md fade-in">
+     <div class="text-center mb-6"><span class="text-4xl">🏆</span>
+      <h2 id="lb-title" class="text-2xl font-extrabold mt-2" style="color: #fbbf24;">Bảng Xếp Hạng</h2>
+     </div>
+     <div class="glow-card rounded-2xl p-4" style="background: linear-gradient(145deg, #1e293b, #263548); border: 1px solid rgba(251,191,36,0.2);">
+      <div id="lb-list" class="space-y-2 max-h-96 overflow-auto scrollbar-thin">
+       <p class="text-center py-8 text-sm" style="color: #64748b;">Chưa có kết quả nào</p>
+      </div>
+     </div><button onclick="goHome()" class="w-full mt-4 py-3.5 rounded-xl font-bold text-gray-900 option-btn" style="background: linear-gradient(135deg, #fbbf24, #f59e0b);"> <span class="flex items-center justify-center gap-2"> <i data-lucide="home" style="width:18px;height:18px;"></i> Về Trang Chính </span> </button>
+    </div>
+   </div><!-- Toast -->
+   <div id="toast" class="fixed top-4 right-4 px-4 py-3 rounded-xl text-sm font-medium hidden z-50" style="background: #1e293b; border: 1px solid rgba(251,191,36,0.3); color: #fbbf24; box-shadow: 0 4px 20px rgba(0,0,0,0.4);"></div><!-- Saving indicator -->
+   <div id="saving-indicator" class="fixed bottom-4 right-4 px-3 py-2 rounded-lg text-xs font-medium hidden" style="background: rgba(251,191,36,0.15); color: #fbbf24;"><span class="flex items-center gap-2">⏳ Đang lưu...</span>
+   </div>
+  </div>
+  <script>
+// ===== QUESTIONS DATABASE =====
+const allQuestions = [
+  {
+    q: "Sulfur (S) thuộc nhóm nào trong bảng tuần hoàn?",
+    options: ["Nhóm IVA", "Nhóm VA", "Nhóm VIA", "Nhóm VIIA"],
+    answer: 2, difficulty: "easy",
+    explanation: "Sulfur (S) thuộc Nhóm VIA (Nhóm 16), Chu kỳ 3 trong bảng tuần hoàn."
+  },
+  {
+    q: "Số hiệu nguyên tử của Sulfur là bao nhiêu?",
+    options: ["8", "14", "16", "32"],
+    answer: 2, difficulty: "easy",
+    explanation: "Sulfur có số hiệu nguyên tử Z = 16, cấu hình electron: 1s²2s²2p⁶3s²3p⁴."
+  },
+  {
+    q: "Ở điều kiện thường, Sulfur chủ yếu tồn tại dưới dạng đồng phân nào?",
+    options: ["S₂ (khí)", "S₈ (tinh thể thoi rhombic)", "S₃ (lỏng)", "S₆ (vòng)"],
+    answer: 1, difficulty: "easy",
+    explanation: "Ở nhiệt độ phòng, Sulfur chủ yếu tồn tại dưới dạng S₈ — tinh thể thoi rhombic, màu vàng."
+  },
+  {
+    q: "Tính chất hóa học nào đặc trưng cho Sulfur?",
+    options: ["Chỉ là chất oxi hóa", "Chỉ là chất khử", "Vừa là chất oxi hóa vừa là chất khử", "Không phải chất oxi hóa cũng không phải chất khử"],
+    answer: 2, difficulty: "medium",
+    explanation: "Sulfur có tính oxi hóa (phản ứng với kim loại, H₂) và tính khử (phản ứng với O₂, chất oxi hóa mạnh)."
+  },
+  {
+    q: "Sản phẩm khi Sulfur cháy trong không khí là gì?",
+    options: ["Sulfur trioxide (SO₃)", "Sulfur dioxide (SO₂)", "Sulfuric acid (H₂SO₄)", "Hydrogen sulfide (H₂S)"],
+    answer: 1, difficulty: "easy",
+    explanation: "S + O₂ → SO₂. Khi Sulfur cháy trong không khí tạo ra Sulfur dioxide (khí SO₂) có mùi cơm cháy."
+  },
+  {
+    q: "Sản phẩm của phản ứng giữa S và Fe là gì?",
+    options: ["Fe₂S₃", "Iron(II) sulfide (FeS)", "Iron disulfide (FeS₂)", "Iron(III) oxide (Fe₂O₃)"],
+    answer: 1, difficulty: "medium",
+    explanation: "Fe + S → FeS. Iron phản ứng với Sulfur tạo thành Iron(II) sulfide."
+  },
+  {
+    q: "Công thức phân tử của Sulfuric acid là gì?",
+    options: ["Hydrogen sulfide (H₂S)", "Sulfurous acid (H₂SO₃)", "Sulfuric acid (H₂SO₄)", "Hydrogen sulfate (HSO₄)"],
+    answer: 2, difficulty: "easy",
+    explanation: "Sulfuric acid có công thức H₂SO₄, là axit mạnh có tính oxi hóa mạnh khi đặc và nóng."
+  },
+  {
+    q: "Bậc oxi hóa của S trong Hydrogen sulfide (H₂S) là bao nhiêu?",
+    options: ["-2", "0", "+4", "+6"],
+    answer: 0, difficulty: "medium",
+    explanation: "Trong H₂S, H có bậc oxi hóa +1, nên S có bậc oxi hóa -2 (tổng = 0)."
+  },
+  {
+    q: "Mùi đặc trưng của khí Hydrogen sulfide (H₂S) là gì?",
+    options: ["Mùi cỏ chem", "Mùi trứng thối", "Mùi chua", "Không có mùi"],
+    answer: 1, difficulty: "easy",
+    explanation: "H₂S là khí không màu có mùi trứng thối rất đặc trưng, độc tính cao."
+  },
+  {
+    q: "Trong phản ứng S + O₂ → SO₂, Sulfur đóng vai trò gì?",
+    options: ["Chất oxi hóa", "Chất khử", "Vừa là chất oxi hóa vừa là chất khử", "Chất xúc tác"],
+    answer: 1, difficulty: "medium",
+    explanation: "S tăng bậc oxi hóa từ 0 lên +4, do đó S là chất khử trong phản ứng này."
+  },
+  {
+    q: "Dung dịch nào có thể được tẩy màu bởi SO₂?",
+    options: ["Dung dịch NaOH", "Dung dịch Bromine (Br₂)", "Dung dịch NaCl", "Dung dịch HCl"],
+    answer: 1, difficulty: "medium",
+    explanation: "SO₂ + Br₂ + 2H₂O → H₂SO₄ + 2HBr. SO₂ khử Br₂, tẩy màu dung dịch Bromine."
+  },
+  {
+    q: "Bậc oxi hóa của S trong Sulfur trioxide (SO₃) là bao nhiêu?",
+    options: ["-2", "+2", "+4", "+6"],
+    answer: 3, difficulty: "medium",
+    explanation: "Trong SO₃, mỗi O có bậc oxi hóa -2, nên S có bậc oxi hóa +6."
+  },
+  {
+    q: "Kim loại nào có thể hòa tan trong Sulfuric acid đặc nóng?",
+    options: ["Gold (Au)", "Platinum (Pt)", "Copper (Cu)", "Không có kim loại nào"],
+    answer: 2, difficulty: "hard",
+    explanation: "Cu + 2H₂SO₄ (đặc, nóng) → CuSO₄ + SO₂ + 2H₂O. Sulfuric acid đặc nóng oxi hóa Copper."
+  },
+  {
+    q: "Mưa axit chủ yếu liên quan đến những khí nào?",
+    options: ["CO₂ và CH₄", "SO₂ và NO₂", "O₃ và Cl₂", "NH₃ và H₂S"],
+    answer: 1, difficulty: "medium",
+    explanation: "Mưa axit chủ yếu do SO₂ và NO₂ hòa tan trong nước mưa tạo thành H₂SO₄ và HNO₃."
+  },
+  {
+    q: "Phương pháp công nghiệp sản xuất Sulfuric acid gọi là gì?",
+    options: ["Contact process", "Phương pháp tinh luyện nhiệt", "Phương pháp điện phân", "Phương pháp hoàng phút"],
+    answer: 0, difficulty: "hard",
+    explanation: "Sản xuất H₂SO₄ công nghiệp sử dụng Contact process: S → SO₂ → SO₃ → H₂SO₄."
+  },
+  {
+    q: "Chất xúc tác trong phản ứng oxi hóa SO₂ thành SO₃ là gì?",
+    options: ["Manganese dioxide (MnO₂)", "Iron(III) oxide (Fe₂O₃)", "Vanadium pentoxide (V₂O₅)", "Aluminum oxide (Al₂O₃)"],
+    answer: 2, difficulty: "hard",
+    explanation: "2SO₂ + O₂ ⇌ 2SO₃ (xúc tác: V₂O₅, nhiệt độ). Vanadium pentoxide là xúc tác thông dụng."
+  },
+  {
+    q: "Điều gì xảy ra khi thêm Sulfuric acid đặc vào đường?",
+    options: ["Không có phản ứng", "Đường hoàn toàn hòa tan", "Đường có màu đen và phồng lên", "Đường phát nổ"],
+    answer: 2, difficulty: "medium",
+    explanation: "Sulfuric acid đặc là chất hấp thụ nước, hút nước từ đường (C₁₂H₂₂O₁₁) → 12C + 11H₂O, tạo than đen phồng lên."
+  },
+  {
+    q: "Oleum là hỗn hợp của những gì?",
+    options: ["H₂SO₄ và H₂O", "H₂SO₄ và SO₂", "H₂SO₄ và SO₃", "SO₂ và SO₃"],
+    answer: 2, difficulty: "hard",
+    explanation: "Oleum là dung dịch của SO₃ hòa tan trong Sulfuric acid đặc, công thức chung: H₂SO₄·nSO₃."
+  },
+  {
+    q: "Phản ứng nào chứng minh tính khử của Hydrogen sulfide (H₂S)?",
+    options: ["H₂S + NaOH → NaHS + H₂O", "H₂S + Pb(NO₃)₂ → PbS + 2HNO₃", "2H₂S + SO₂ → 3S + 2H₂O", "H₂S → H₂ + S"],
+    answer: 2, difficulty: "hard",
+    explanation: "Trong phản ứng 2H₂S + SO₂ → 3S + 2H₂O, bậc oxi hóa S trong H₂S tăng từ -2 lên 0, nên H₂S là chất khử."
+  },
+  {
+    q: "Cấu hình electron của lớp ngoài cùng của nguyên tử Sulfur là gì?",
+    options: ["3s²3p²", "3s²3p³", "3s²3p⁴", "3s²3p⁶"],
+    answer: 2, difficulty: "medium",
+    explanation: "S (Z=16) có cấu hình: 1s²2s²2p⁶3s²3p⁴. Lớp ngoài cùng có 6 electron."
+  },
+  {
+    q: "Chất nào tạo thành khi Hydrogen sulfide phản ứng với Lead(II) nitrate?",
+    options: ["Lead(II) hydroxide", "Lead(II) sulfide (PbS)", "Lead(IV) sulfate", "Lead(II) chloride"],
+    answer: 1, difficulty: "medium",
+    explanation: "H₂S + Pb(NO₃)₂ → PbS↓ + 2HNO₃. Tạo thành k沉淀đen của Lead(II) sulfide."
+  }
+];
+
+// ===== STATE =====
+let currentScreen = 'register';
+let studentName = '';
+let studentClass = '';
+let quizQuestions = [];
+let currentQIndex = 0;
+let score = 0;
+let correctCount = 0;
+let timer = null;
+let timeLeft = 30;
+let answered = false;
+let allRecords = [];
+
+// ===== DEFAULT CONFIG =====
+const defaultConfig = {
+  app_title: 'Ôn Tập Hóa Học: Sulfur',
+  welcome_message: 'Chào mừng bạn đến với bài ôn tập!',
+  leaderboard_title: 'Bảng Xếp Hạng',
+  background_color: '#0f172a',
+  surface_color: '#1e293b',
+  text_color: '#f1f5f9',
+  primary_action_color: '#fbbf24',
+  secondary_action_color: '#94a3b8',
+  font_family: 'Be Vietnam Pro',
+  font_size: 16
+};
+
+// ===== ELEMENT SDK =====
+window.elementSdk.init({
+  defaultConfig,
+  onConfigChange: async (config) => {
+    const c = { ...defaultConfig, ...config };
+    const font = c.font_family || defaultConfig.font_family;
+    const baseSize = c.font_size || defaultConfig.font_size;
+
+    document.getElementById('main-title').textContent = c.app_title;
+    document.getElementById('welcome-msg').textContent = c.welcome_message;
+    document.getElementById('lb-title').textContent = c.leaderboard_title;
+
+    document.getElementById('main-title').style.color = c.primary_action_color;
+    document.getElementById('main-title').style.fontFamily = `${font}, sans-serif`;
+    document.getElementById('main-title').style.fontSize = `${baseSize * 1.5}px`;
+
+    document.getElementById('welcome-msg').style.color = c.secondary_action_color;
+    document.getElementById('welcome-msg').style.fontFamily = `${font}, sans-serif`;
+    document.getElementById('welcome-msg').style.fontSize = `${baseSize * 0.9}px`;
+
+    document.getElementById('lb-title').style.color = c.primary_action_color;
+    document.getElementById('lb-title').style.fontFamily = `${font}, sans-serif`;
+
+    document.querySelectorAll('body, #app, input, button, h2, p, span, div, label').forEach(el => {
+      el.style.fontFamily = `${font}, sans-serif`;
+    });
+
+    // Apply background
+    document.getElementById('app').style.background = `linear-gradient(135deg, ${c.background_color} 0%, ${c.surface_color} 50%, ${c.background_color} 100%)`;
+
+    // Apply text color to general elements
+    document.querySelectorAll('#q-text').forEach(el => { el.style.color = c.text_color; });
+  },
+  mapToCapabilities: (config) => {
+    const c = { ...defaultConfig, ...config };
+    return {
+      recolorables: [
+        { get: () => c.background_color || defaultConfig.background_color, set: (v) => { c.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+        { get: () => c.surface_color || defaultConfig.surface_color, set: (v) => { c.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+        { get: () => c.text_color || defaultConfig.text_color, set: (v) => { c.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+        { get: () => c.primary_action_color || defaultConfig.primary_action_color, set: (v) => { c.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } },
+        { get: () => c.secondary_action_color || defaultConfig.secondary_action_color, set: (v) => { c.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } }
+      ],
+      borderables: [],
+      fontEditable: {
+        get: () => c.font_family || defaultConfig.font_family,
+        set: (v) => { c.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+      },
+      fontSizeable: {
+        get: () => c.font_size || defaultConfig.font_size,
+        set: (v) => { c.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+      }
+    };
+  },
+  mapToEditPanelValues: (config) => {
+    const c = { ...defaultConfig, ...config };
+    return new Map([
+      ['app_title', c.app_title || defaultConfig.app_title],
+      ['welcome_message', c.welcome_message || defaultConfig.welcome_message],
+      ['leaderboard_title', c.leaderboard_title || defaultConfig.leaderboard_title]
+    ]);
+  }
+});
+
+// ===== DATA SDK =====
+const dataHandler = {
+  onDataChanged(data) {
+    allRecords = data;
+    if (currentScreen === 'leaderboard') renderLeaderboard();
+  }
+};
+
+(async () => {
+  const r = await window.dataSdk.init(dataHandler);
+  if (!r.isOk) console.error('Data SDK init failed');
+})();
+
+// ===== SCREENS =====
+function showScreen(name) {
+  currentScreen = name;
+  ['register', 'quiz', 'result', 'leaderboard'].forEach(s => {
+    document.getElementById('screen-' + s).classList.toggle('hidden', s !== name);
+  });
+  lucide.createIcons();
+}
+
+function goHome() { showScreen('register'); }
+
+// ===== QUIZ LOGIC =====
+function shuffleArray(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startQuiz() {
+  studentName = document.getElementById('input-name').value.trim();
+  studentClass = document.getElementById('input-class').value.trim();
+  const errEl = document.getElementById('reg-error');
+
+  if (!studentName || !studentClass) {
+    errEl.textContent = 'Vui lòng nhập đầy đủ họ tên và lớp!';
+    errEl.classList.remove('hidden');
+    return;
+  }
+  errEl.classList.add('hidden');
+
+  // Pick 15 random questions
+  quizQuestions = shuffleArray(allQuestions).slice(0, 15);
+  currentQIndex = 0;
+  score = 0;
+  correctCount = 0;
+
+  document.getElementById('quiz-player-name').textContent = `${studentName} - ${studentClass}`;
+  showScreen('quiz');
+  loadQuestion();
+}
+
+function retryQuiz() {
+  quizQuestions = shuffleArray(allQuestions).slice(0, 15);
+  currentQIndex = 0;
+  score = 0;
+  correctCount = 0;
+  showScreen('quiz');
+  loadQuestion();
+}
+
+function loadQuestion() {
+  answered = false;
+  clearInterval(timer);
+  timeLeft = 30;
+
+  const q = quizQuestions[currentQIndex];
+  document.getElementById('q-number').textContent = `Question ${currentQIndex + 1}/${quizQuestions.length}`;
+  document.getElementById('progress-bar').style.width = `${((currentQIndex) / quizQuestions.length) * 100}%`;
+  document.getElementById('quiz-score-display').textContent = `${score.toFixed(1)} points`;
+  document.getElementById('quiz-timer').textContent = '30s';
+  document.getElementById('q-text').textContent = q.q;
+  document.getElementById('q-explanation').classList.add('hidden');
+  document.getElementById('btn-next').classList.add('hidden');
+
+  // Difficulty badge
+  const diffEl = document.getElementById('q-difficulty');
+  const diffMap = { easy: ['Easy', 'rgba(16,185,129,0.15)', '#10b981'], medium: ['Medium', 'rgba(251,191,36,0.15)', '#fbbf24'], hard: ['Hard', 'rgba(239,68,68,0.15)', '#ef4444'] };
+  const [dLabel, dBg, dColor] = diffMap[q.difficulty];
+  diffEl.textContent = dLabel;
+  diffEl.style.background = dBg;
+  diffEl.style.color = dColor;
+
+  // Options
+  const optContainer = document.getElementById('q-options');
+  optContainer.innerHTML = '';
+  const labels = ['A', 'B', 'C', 'D'];
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn w-full text-left px-4 py-3.5 rounded-xl text-sm font-medium flex items-center gap-3';
+    btn.style.cssText = 'background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); color: #e2e8f0;';
+    btn.innerHTML = `<span class="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold" style="background: rgba(251,191,36,0.15); color: #fbbf24;">${labels[i]}</span><span>${opt}</span>`;
+    btn.onclick = () => selectAnswer(i, btn);
+    optContainer.appendChild(btn);
+  });
+
+  // Timer
+  updateTimerDisplay();
+  timer = setInterval(() => {
+    timeLeft--;
+    updateTimerDisplay();
+    if (timeLeft <= 0) {
+      clearInterval(timer);
+      timeUp();
+    }
+  }, 1000);
+
+  lucide.createIcons();
+}
+
+function updateTimerDisplay() {
+  const el = document.getElementById('quiz-timer');
+  el.textContent = `${timeLeft}s`;
+  if (timeLeft <= 10) {
+    el.style.background = 'rgba(239,68,68,0.2)';
+    el.style.color = '#ef4444';
+  } else {
+    el.style.background = 'rgba(251,191,36,0.15)';
+    el.style.color = '#fbbf24';
+  }
+}
+
+function selectAnswer(idx, btnEl) {
+  if (answered) return;
+  answered = true;
+  clearInterval(timer);
+
+  const q = quizQuestions[currentQIndex];
+  const allBtns = document.querySelectorAll('#q-options .option-btn');
+  allBtns.forEach(b => b.disabled = true);
+
+  if (idx === q.answer) {
+    btnEl.classList.add('option-correct');
+    const points = 0.5;
+    score = Math.round((score + points) * 10) / 10;
+    correctCount++;
+    showToast(`✅ Correct! +${points} point`);
+  } else {
+    btnEl.classList.add('option-wrong');
+    allBtns[q.answer].classList.add('option-correct');
+    showToast('❌ Wrong!');
+  }
+
+  document.getElementById('quiz-score-display').textContent = `${score} điểm`;
+
+  // Show explanation
+  const expEl = document.getElementById('q-explanation');
+  expEl.innerHTML = `<strong>💡 Giải thích:</strong> ${q.explanation}`;
+  expEl.classList.remove('hidden');
+
+  document.getElementById('btn-next').classList.remove('hidden');
+  document.getElementById('btn-next').textContent = currentQIndex < quizQuestions.length - 1 ? 'Câu Tiếp Theo →' : 'Xem Kết Quả →';
+}
+
+function timeUp() {
+  if (answered) return;
+  answered = true;
+  const q = quizQuestions[currentQIndex];
+  const allBtns = document.querySelectorAll('#q-options .option-btn');
+  allBtns.forEach(b => b.disabled = true);
+  allBtns[q.answer].classList.add('option-correct');
+
+  showToast('⏰ Time\'s up!');
+
+  const expEl = document.getElementById('q-explanation');
+  expEl.innerHTML = `<strong>💡 Explanation:</strong> ${q.explanation}`;
+  expEl.classList.remove('hidden');
+
+  document.getElementById('btn-next').classList.remove('hidden');
+  document.getElementById('btn-next').textContent = currentQIndex < quizQuestions.length - 1 ? 'Next Question →' : 'View Results →';
+}
+
+function nextQuestion() {
+  currentQIndex++;
+  if (currentQIndex < quizQuestions.length) {
+    loadQuestion();
+  } else {
+    showResult();
+  }
+}
+
+// ===== RESULT =====
+async function showResult() {
+  const total = quizQuestions.length;
+  const wrongCount = total - correctCount;
+  const pct = Math.round((correctCount / total) * 100);
+
+  document.getElementById('result-name').textContent = `${studentName} — ${studentClass}`;
+  document.getElementById('result-score').textContent = score.toFixed(1);
+  document.getElementById('result-detail').textContent = `Answered ${correctCount}/${total} questions correctly`;
+  document.getElementById('result-correct').textContent = correctCount;
+  document.getElementById('result-wrong').textContent = wrongCount;
+  document.getElementById('result-percent').textContent = `${pct}%`;
+
+  // Rank badge
+  const badge = document.getElementById('result-rank-badge');
+  let rankText, rankClass, icon;
+  if (pct >= 90) { rankText = 'Excellent'; rankClass = 'rank-gold'; icon = '🥇'; }
+  else if (pct >= 70) { rankText = 'Good'; rankClass = 'rank-silver'; icon = '🥈'; }
+  else if (pct >= 50) { rankText = 'Fair'; rankClass = 'rank-bronze'; icon = '🥉'; }
+  else { rankText = 'Keep Trying'; rankClass = ''; icon = '💪'; }
+  badge.textContent = `${icon} ${rankText}`;
+  badge.className = `mt-4 inline-block px-4 py-2 rounded-full text-sm font-bold text-white ${rankClass}`;
+  if (!rankClass) badge.style.background = 'rgba(100,116,139,0.3)';
+
+  // Result icon
+  document.getElementById('result-icon').innerHTML = pct >= 70 ? '<span class="text-5xl">🏆</span>' : '<span class="text-5xl">📚</span>';
+
+  document.getElementById('progress-bar').style.width = '100%';
+  showScreen('result');
+
+  // Save result
+  if (allRecords.length >= 999) {
+    showToast('⚠️ Storage limit reached!');
+    return;
+  }
+
+  document.getElementById('saving-indicator').classList.remove('hidden');
+  const result = await window.dataSdk.create({
+    student_name: studentName,
+    student_class: studentClass,
+    score: score,
+    total_questions: total,
+    percentage: pct,
+    completed_at: new Date().toISOString()
+  });
+  document.getElementById('saving-indicator').classList.add('hidden');
+
+  if (result.isOk) {
+    showToast('💾 Result saved!');
+  } else {
+    showToast('⚠️ Could not save result');
+  }
+}
+
+// ===== LEADERBOARD =====
+function showLeaderboard() {
+  showScreen('leaderboard');
+  renderLeaderboard();
+}
+
+function renderLeaderboard() {
+  const container = document.getElementById('lb-list');
+  if (!allRecords || allRecords.length === 0) {
+    container.innerHTML = '<p class="text-center py-8 text-sm" style="color: #64748b;">Chưa có kết quả nào</p>';
+    return;
+  }
+
+  // Sort by score desc, then by percentage
+  const sorted = [...allRecords].sort((a, b) => b.score - a.score || b.percentage - a.percentage);
+
+  const existing = new Map([...container.children].map(el => [el.dataset.rid, el]));
+  const newIds = new Set();
+
+  sorted.forEach((rec, i) => {
+    const rid = rec.__backendId;
+    newIds.add(rid);
+    const rank = i + 1;
+
+    if (existing.has(rid)) {
+      const el = existing.get(rid);
+      updateLBItem(el, rec, rank);
+    } else {
+      const el = createLBItem(rec, rank);
+      container.appendChild(el);
+    }
+  });
+
+  // Remove old
+  existing.forEach((el, id) => {
+    if (!newIds.has(id)) el.remove();
+  });
+
+  // Reorder
+  sorted.forEach((rec) => {
+    const el = container.querySelector(`[data-rid="${rec.__backendId}"]`);
+    if (el) container.appendChild(el);
+  });
+}
+
+function createLBItem(rec, rank) {
+  const div = document.createElement('div');
+  div.dataset.rid = rec.__backendId;
+  div.className = 'flex items-center gap-3 p-3 rounded-xl';
+  div.style.cssText = 'background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05);';
+  updateLBItem(div, rec, rank);
+  return div;
+}
+
+function updateLBItem(el, rec, rank) {
+  const medals = { 1: '🥇', 2: '🥈', 3: '🥉' };
+  const medal = medals[rank] || '';
+  const dateStr = rec.completed_at ? new Date(rec.completed_at).toLocaleDateString('vi-VN') : '';
+
+  el.innerHTML = `
+    <div class="flex-shrink-0 w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold ${rank <= 3 ? (rank === 1 ? 'rank-gold' : rank === 2 ? 'rank-silver' : 'rank-bronze') : ''}" style="${rank > 3 ? 'background: rgba(255,255,255,0.08); color: #94a3b8;' : 'color: white;'}">${medal || rank}</div>
+    <div class="flex-1 min-w-0">
+      <div class="text-sm font-semibold truncate" style="color: #f1f5f9;">${rec.student_name || 'Ẩn danh'}</div>
+      <div class="text-xs" style="color: #64748b;">${rec.student_class || ''} · ${dateStr}</div>
+    </div>
+    <div class="text-right flex-shrink-0">
+      <div class="text-sm font-bold" style="color: #fbbf24;">${rec.score} điểm</div>
+      <div class="text-xs" style="color: #64748b;">${rec.percentage}%</div>
+    </div>`;
+}
+
+// ===== TOAST =====
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.remove('hidden');
+  clearTimeout(t._timeout);
+  t._timeout = setTimeout(() => t.classList.add('hidden'), 2500);
+}
+
+// Init icons
+lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9de8bee4747389b8',t:'MTc3Mzg4NDE4MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
